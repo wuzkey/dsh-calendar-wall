@@ -1,4 +1,4 @@
-# 日历墙 · dsh-daily-calendar
+# 日历墙 · dsh-calendar-wall
 
 > A DeepSeek Harness plugin that turns your daily DSH activity into a month calendar:
 > what you asked, which tools ran, which files changed, how many tokens each conversation burned
@@ -21,7 +21,7 @@
 1. 把仓库 clone 到本机任意目录（下文用 `<repo>` 指代这个目录）：
 
    ```
-   git clone https://github.com/wuzkey/dsh-CalendarWall.git
+   git clone https://github.com/wuzkey/dsh-calendar-wall.git
    ```
 
 2. 在 DSH 里对这个目录执行 bundle 安装：`plugin_manager` 的 `install_bundle`，`target` 传 `<repo>` 的绝对路径。
@@ -31,8 +31,8 @@
 改完代码不生效时，把这一行关掉再打开即可重载，不用重启 DSH：
 
 ```
-plugin_manager { action: "set_plugin", target: "include:dsh-daily-calendar", enabled: false }
-plugin_manager { action: "set_plugin", target: "include:dsh-daily-calendar", enabled: true }
+plugin_manager { action: "set_plugin", target: "include:dsh-calendar-wall", enabled: false }
+plugin_manager { action: "set_plugin", target: "include:dsh-calendar-wall", enabled: true }
 ```
 
 卸载：`plugin_manager { action: "remove_bundle", target: "<repo>" }`。
@@ -293,7 +293,7 @@ cordis.patch.yml  bundle patch（insert 一行）
 icon.svg          左侧栏图标
 ```
 
-- Host 改完：`node --check lib/index.js`，再用 `plugin_manager` 关开 `include:dsh-daily-calendar` 重载。
+- Host 改完：`node --check lib/index.js`，再用 `plugin_manager` 关开 `include:dsh-calendar-wall` 重载。
 - Client 改完：`node --check lib/client.js`，刷新页面。
 - 本地调试用的静态预览脚本放在仓库外的 `probe/`（从 `lib/client.js` 抽出真 CSS 拼静态页再截图），没有随仓库发布。
 
