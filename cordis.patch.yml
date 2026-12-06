@@ -1,0 +1,8 @@
+# dsh-daily-calendar：日历墙插件
+#
+# 这个 patch 只负责把插件插入 profile 的 Loader 行表；插件名与包名相同，
+# 于是 Host 半（lib/index.js）和 Client 半（lib/client.js，经 dsh.client 声明）
+# 会一起被加载。
+- insert:
+    - id: dsh-daily-calendar
+      name: dsh-daily-calendar

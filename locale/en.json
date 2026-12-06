@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Daily Calendar",
+    "description": "A month wall of what you did inside DSH each day: prompts, tool calls, edited files and shell commands."
+  }
+}

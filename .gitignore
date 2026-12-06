@@ -1,0 +1,15 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 本地运行时产物（不进仓库）
+*.local.*
+cache.json
+focus.json
+notes.json
+
+# 预览脚本产出的临时页
+probe/

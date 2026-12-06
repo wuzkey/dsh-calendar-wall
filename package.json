@@ -1,0 +1,64 @@
+﻿{
+  "name": "dsh-daily-calendar",
+  "version": "0.1.0",
+  "description": "日历墙：把每天在 DSH 里做过的事（提问、工具调用、改过的文件、跑过的命令、花费）按天铺在一张月历上，左边栏一键进入，带 AI 日结、专注模式与会话思维导图。",
+  "type": "module",
+  "main": "lib/index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./icon": "./icon.svg",
+    "./locale/en.json": "./locale/en.json",
+    "./locale/zh.json": "./locale/zh.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "calendar",
+    "activity-log",
+    "dashboard"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "dsh-daily-calendar contributors"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuzkey/dsh-CalendarWall.git"
+  },
+  "homepage": "https://github.com/wuzkey/dsh-CalendarWall#readme",
+  "bugs": {
+    "url": "https://github.com/wuzkey/dsh-CalendarWall/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "slots"
+      ],
+      "external": [
+        "react"
+      ]
+    }
+  }
+}
+
