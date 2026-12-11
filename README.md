@@ -117,7 +117,8 @@ macOS：`open -R`，其它：`xdg-open <目录>`），成功后那行下面会�
 
 ## 界面
 
-- 左边栏：日历图标（排在 WorkRally 之类的面板前面，`order: 20`），点击进入主面板。
+- 左边栏：鲸鱼娘图标（排在 WorkRally 之类的面板前面，`order: 20`），点击进入主面板；图标来自包里的 `icon.png`，
+  主面板标题前面也摆同一张（走 `GET /daily-calendar/api/icon`）。
 - 标题右边一个 `＋`：把某段对话拉进「专注」，加进去以后标题下方多一排专注胶囊（可切换、可移出）。
 - 月历：周一开头；今天描边加深，选中的一天整格描边；跨月格子淡化；悬停显示当天总结。
 - 详情：总结卡（可重新总结、可导出图片）、当天概览（提问 / 工具 / 报错 / 文件 / 专注 / 花费）、
@@ -127,6 +128,8 @@ macOS：`open -R`，其它：`xdg-open <目录>`），成功后那行下面会�
 - 底部进度条：第一次打开会把本机会话扫一遍，扫的时候边扫边显示，扫完自动停。
 - 月历底部一行「本月小结」：这个月有几天留了痕迹、提问/改动合计、花了多少钱、最忙的是哪天（按工具次数）。
 - 键盘：`←` `→` 换一天，`Esc` 关浮层；双击导图容器在「拉高 / 收一截」之间切换。
+- 所有弹层（设置、挑对话、记事簿、便签、饼图、清空确认）都是**进出都有动画**：
+  进场弹入，关闭时先淡出 240ms 再卸载；设置里关掉「动效」就都直接到位。
 - 专注只收没归档的会话：`%DSH_HOME%\storages\workspace.json` 里 `archivedSessionIds` 列出的那些不会出现在选择器、也不留在专注条上。
 
 ## 统计口径
@@ -182,8 +185,9 @@ deepseek-v4-pro 是另一张表：命中 0.15 / 0.30，未命中 4.5 / 9，输�
 - `GET /daily-calendar/api/summarize?date=YYYY-MM-DD[&force=1]`（生成/重写当天总结）
 - `GET /daily-calendar/api/sessions`（有记录的全部对话，挑专注时用）
 - `GET|POST /daily-calendar/api/focus`（专注清单：`add` / `remove` / `layout`）
-- `GET|POST /daily-calendar/api/notes`（记事簿：`from`/`to` 取；`add` / `update` / `remove` 写）
+- `GET|POST /daily-calendar/api/notes`（记事簿：`from`/`to` 取；`add` / `update` / `remove` / `clear` 写；`remindAt` 必须是将来时间）
 - `GET /daily-calendar/api/notes/due`（到点的提醒；读到即标记已提醒）
+- `GET /daily-calendar/api/icon`（插件图标 PNG，标题前和插件列表里都用它）
 - `GET|POST /daily-calendar/api/tasks-summary?session=<id>`（思维导图小项：取缓存 / 触发排队归纳）
 - `GET /daily-calendar/api/task?session=<id>&t=<时间戳或步数>`（单步的工具分解，饼图用它）
 - `GET /daily-calendar/api/reveal?path=<绝对路径>`（在资源管理器里定位，仅限缓存里出现过的文件）
@@ -219,10 +223,17 @@ deepseek-v4-pro 是另一张表：命中 0.15 / 0.30，未命中 4.5 / 9，输�
 
 ## 记事簿与提醒
 
-日历上**右键**任意一天 → 右下角弹出「记事簿」，写这一天想到的事：
+日历上**右键**任意一天 → 弹一个小菜单，两项：
+
+- **记事簿**：右下角弹出记事面板，写这一天想到的事。
+- **清空**：先问一句「是否清空此日记事簿？」再整天的记事一起删（删了找不回来）。
+
+记事簿里：
 
 - 记事可以命名（标题），没起名就用正文前 40 字。
-- 可以设**闹钟**（`datetime-local`）；到点后 DSH 主界面**右上角**会蹦出便签，可以拖着挪位置、`×` 直接删、`知道了` 收起。
+- 可以设**闹钟**（`datetime-local`）；时间必须是**将来**——选到过去或现在，保存时会直接拦下并提示「提醒时间要晚于现在」，
+  Host 侧也会再挡一次，免得把提醒设成「一保存就弹」。
+- 到点后 DSH 主界面**右上角**会蹦出便签，可以拖着挪位置、`×` 直接删、`知道了` 收起（关掉时也带淡出，不是瞬间消失）。
 - 便签挂在 `shell.overlay` 上，所以不在日历墙这个面板里也会弹。
 - 有记事的那一天，格子里会多一行小字：`记事簿` + 记事的标题（多条时显示 `+N`）。
 - 数据存在 `%DSH_HOME%\daily-calendar\notes.json`；同一时刻只弹一次（读过就标记 `fired`，刷新页面不会重复弹）。
